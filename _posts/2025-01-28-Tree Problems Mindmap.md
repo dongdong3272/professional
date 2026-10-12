@@ -14,6 +14,8 @@ tags:
   - leetcode
   - interview
 
+header:
+  teaser: /assets/images/post-covers/cover-tree-return.jpg
 ---
 
 ## Motivation

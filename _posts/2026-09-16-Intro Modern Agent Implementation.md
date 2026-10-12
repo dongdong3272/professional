@@ -19,6 +19,8 @@ classes:
 
 read_time: false
 
+header:
+  teaser: /assets/images/post-covers/cover-agent-slides.jpg
 ---
 
 This deck is my **systematic blueprint for building modern LLM agents**—in the same spirit as a course-style *introduction to how LLMs are implemented*, but aimed at the full agent stack: models, tools, memory, orchestration, evaluation, and production concerns wired into one coherent picture.

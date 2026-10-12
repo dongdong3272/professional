@@ -8,25 +8,31 @@ classes: wide
 
 #### 1. **WeRide.ai** _(May. 2025 – Present)_
 
-##### _(Position: Software Engineer | Technologies and skills: LangGraph, LangChain, Python, TypeScript, React, K8s, Bazel, Helm)_
+##### _(Position: Software Engineer | Technologies and skills: Python, C++, TypeScript, K8s)_
 
-- **Smart Triage Agent Runtime**: Designed an end-to-end ReAct-based AI agent runtime for autonomous driving root-cause analysis using LangGraph and LangChain, achieving **81.6%** benchmark accuracy on 1000 real-world incidents.
+- **Production triage agent**: Owned an end-to-end triage agent that root-causes autonomous driving incidents and moved triagers from manual labeling to review. Production accuracy is **72.4%**, against a human baseline of about **70%**. Perception and Planning both use it.
 
-- **Cost-Efficient Context Engineering**: Reduced LLM inference cost by **97%** ($3–4 to $0.09 per incident) through prompt caching, context compression, and dynamic skill retrieval.
+- **Single-agent runtime**: Raised benchmark accuracy from **73.2%** to **81.6%** on 1,000 incidents by folding an orchestrator–worker setup into one runtime: an in-house ReAct loop that owns context assembly, tool-failure semantics, and step-level instrumentation.
 
-- **Agent Skill Framework**: Architected an Agent Skill / Macro Function framework that transforms domain knowledge into executable tools with structured metadata, enabling grounded reasoning through dynamic vector retrieval.
+- **Skill registry**: Built a registry of expert-authored code and structured metadata, retrieved at each node of the decision tree the agent walks to a verdict. ChromaDB embeddings and BM25 are merged with reciprocal rank fusion, at **88.9%** recall@5.
 
-- **Production Triage Platform**: Independently architected and productionized an end-to-end AI triage platform from agent runtime to cloud deployment (interactive IDE and offline message-queue workers on Kubernetes); led cross-functional integration with Perception and Planning teams, and mentored 1 intern and 1 new graduate engineer.
+- **Context engineering**: Cut inference cost by **97%**, from $3–4 to **$0.09** per incident, with sliding-window compaction, summarization and rehydration of task-critical state, just-in-time skill loading, and prompt caching.
 
-- **No-Comms Pipeline**: Designed a lightweight intra-process messaging mechanism to bypass shared queues, improving memory efficiency by **65.45%** and enhancing system responsiveness.
+- **Trajectory telemetry**: Recorded trajectory-level telemetry for reasoning steps, tool calls, and retrieval fallbacks, so a failure can be pinned to a layer and an agent path can be diffed against an expert workflow. Trajectory completion is **98.7%**.
 
 #### 2. **WeRide.ai** _(Jun. 2024 – Sep. 2024, Jan. 2025 – Mar. 2025)_
 
-##### _(Position: Software Engineer Intern | Technologies and skills: React, TypeScript, OpenCV, C++)_
+##### _(Position: Software Engineer Intern | Technologies and skills: React, TypeScript, C++, Python, OpenGL)_
 
-- Built a cross-team visualization platform that unified simulation and real-world driving data, improving perception debugging efficiency by **40%**.
+- **Dual-log playback**: Built a synchronized dual video player over mbag recordings so perception engineers can hold a simulation and the original drive on the same timestamp and compare them in one view.
 
-- Developed OpenCV-based LiDAR visualization tools, enabling engineers to identify subtle sensor anomalies during perception model evaluation.
+- **Point-cloud renderer**: Implemented a C++ point-cloud renderer in OpenGL, with intensity coloring so small differences in LiDAR returns stay visible during perception evaluation.
+
+- **3D inspection**: Added hover contours, per-object context menus, and separate click paths for markers, so a shape can be inspected in the 3D scene without a mode switch.
+
+- **Permission tree**: Designed a hierarchical permission model for the visualization platform, with access defined as a tree rather than scattered checks.
+
+- **Client state**: Rebuilt global state in TypeScript and MobX, replaced broken library calls, and split store responsibilities across the player, the point cloud, and the 3D view.
 
 #### 3. **Smart Twigs Consultancy Group** _(Jan. 2024 – Mar. 2024)_
 

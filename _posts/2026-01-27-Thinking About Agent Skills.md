@@ -13,6 +13,8 @@ tags:
   - ai-agent
   - research
 
+header:
+  teaser: /assets/images/post-covers/cover-agent-skills.jpg
 ---
 
 ## Why I Started Looking into Agent Skills

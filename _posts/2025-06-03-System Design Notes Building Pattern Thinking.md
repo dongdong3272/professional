@@ -13,6 +13,8 @@ tags:
   - backend
   - interview
 
+header:
+  teaser: /assets/images/post-covers/cover-system-design.jpg
 ---
 
 ## Why I Wrote This

@@ -13,6 +13,8 @@ tags:
   - vector-db
   - search
 
+header:
+  teaser: /assets/images/post-covers/cover-what-is-rag.jpg
 ---
 
 # Why I Wrote This

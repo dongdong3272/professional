@@ -11,6 +11,9 @@ tags:
   - leetcode
   - job-seeking
 
+header:
+  teaser: /assets/images/post-covers/leetcode-logo.png
+  cover: mark
 ---
 
 ## Problem

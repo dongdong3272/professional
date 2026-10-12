@@ -12,6 +12,8 @@ tags:
   - search
   - context-engineering
 
+header:
+  teaser: /assets/images/post-covers/cover-modern-rag.jpg
 ---
 
 # Why I Wrote This

@@ -1,0 +1,36 @@
+{% if post.id %}
+  {% assign card_title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+{% else %}
+  {% assign card_title = post.title %}
+{% endif %}
+
+{% assign card_teaser = post.header.teaser %}
+{% assign card_excerpt = post.excerpt | markdownify | strip_html | normalize_whitespace %}
+{% assign excerpt_size = card_excerpt | size %}
+{% if excerpt_size < 48 %}
+  {% assign card_excerpt = post.content | strip_html | normalize_whitespace | truncate: 200 %}
+{% else %}
+  {% assign card_excerpt = card_excerpt | truncate: 160 %}
+{% endif %}
+
+<article class="post-card">
+  <a class="post-card__link" href="{{ post.url | relative_url }}">
+    {% if card_teaser %}
+      <div class="post-card__media{% if post.header.cover == 'mark' %} post-card__media--mark{% endif %}">
+        <img src="{{ card_teaser | relative_url }}" alt="" />
+        {% if card_excerpt != "" %}
+          <p class="post-card__overlay">{{ card_excerpt }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+    <div class="post-card__body">
+      <h2 class="post-card__title">{{ card_title }}</h2>
+      {% if post.date %}
+        <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      {% endif %}
+      {% if card_excerpt != "" %}
+        <p class="post-card__excerpt">{{ card_excerpt }}</p>
+      {% endif %}
+    </div>
+  </a>
+</article>

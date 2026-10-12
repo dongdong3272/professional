@@ -13,6 +13,8 @@ tags:
   - context-engineering
   - harness
 
+header:
+  teaser: /assets/images/post-covers/cover-agent-systems.jpg
 ---
 
 # Why I Wrote This

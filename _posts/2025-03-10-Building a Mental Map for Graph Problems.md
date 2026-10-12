@@ -14,6 +14,8 @@ tags:
   - interview
   - job-seeking
 
+header:
+  teaser: /assets/images/post-covers/cover-graph-thinking.jpg
 ---
 
 ## Why I Wrote This

@@ -15,6 +15,8 @@ tags:
   - xgboost
   - feature-engineering
 
+header:
+  teaser: /assets/images/post-covers/cover-critical-time.jpg
 ---
 
 ## Background

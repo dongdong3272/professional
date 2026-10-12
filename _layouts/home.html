@@ -119,9 +119,9 @@ layout: archive
 </ul>
 
 <h3 class="archive__subtitle">{{ "Recent Posts" }}</h3>
-<div class="entries-list entries-list--compact">
+<div class="post-card-list post-card-list--stack">
   {% for post in site.posts limit:3 %}
-    {% include archive-single.html compact="true" %}
+    {% include post-card.html %}
   {% endfor %}
 </div>
 <p class="recent-posts__more">

@@ -15,6 +15,8 @@ tags:
   - ai-agent
   - system-design
 
+header:
+  teaser: /assets/images/post-covers/cover-feature-store.jpg
 ---
 
 # Background

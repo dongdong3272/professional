@@ -14,6 +14,8 @@ tags:
   - distributed-systems
   - career
 
+header:
+  teaser: /assets/images/post-covers/cover-ai-infra.jpg
 ---
 
 # Why I Wrote This

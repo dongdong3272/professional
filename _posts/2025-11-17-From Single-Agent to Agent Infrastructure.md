@@ -14,6 +14,8 @@ tags:
   - system-design
   - interview
 
+header:
+  teaser: /assets/images/post-covers/cover-single-agent.jpg
 ---
 
 ## Background
