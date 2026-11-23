@@ -6,6 +6,9 @@ date: 2026-06-20
 
 permalink: /posts/from-xgboost-to-video-understanding
 
+topics:
+  - autonomous-driving
+
 tags:
 
   - autonomous-driving

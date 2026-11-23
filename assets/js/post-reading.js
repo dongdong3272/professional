@@ -1,4 +1,200 @@
 (function () {
+  function hashFromHref(href) {
+    if (!href) return "";
+    var hash = href.indexOf("#");
+    if (hash === -1) return "";
+    var raw = href.slice(hash + 1);
+    try {
+      return decodeURIComponent(raw);
+    } catch (err) {
+      return raw;
+    }
+  }
+
+  function initPostTocScrollSpy(layout, contentRoot) {
+    var navs = layout.querySelectorAll("nav.toc");
+    if (!navs.length || !contentRoot) return;
+
+    var sections = [];
+    var seen = Object.create(null);
+    navs[0].querySelectorAll("a[href]").forEach(function (link) {
+      var id = hashFromHref(link.getAttribute("href"));
+      if (!id || seen[id]) return;
+      var heading = document.getElementById(id);
+      if (!heading || !contentRoot.contains(heading)) return;
+      seen[id] = true;
+      sections.push({ id: id, heading: heading, link: link });
+    });
+    if (!sections.length) return;
+
+    function setActive(id) {
+      navs.forEach(function (nav) {
+        nav.querySelectorAll("a[href]").forEach(function (link) {
+          var li = link.closest("li");
+          if (!li) return;
+          var linkId = hashFromHref(link.getAttribute("href"));
+          var isActive = linkId === id;
+          li.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }
+
+    function sortSectionsByDocumentOrder() {
+      sections.sort(function (a, b) {
+        var pos = a.heading.compareDocumentPosition(b.heading);
+        if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
+    }
+
+    sortSectionsByDocumentOrder();
+
+    // Line from viewport top: last heading at or above this line is active (top → bottom).
+    var activateOffset = 88;
+    var activeId = sections[0].id;
+    var ticking = false;
+
+    function pickActiveId() {
+      var line = window.scrollY + activateOffset;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        var top =
+          sections[i].heading.getBoundingClientRect().top + window.scrollY;
+        if (top <= line + 0.5) {
+          current = sections[i];
+        } else {
+          break;
+        }
+      }
+      return current.id;
+    }
+
+    function updateSpy() {
+      var id = pickActiveId();
+      if (id !== activeId) {
+        activeId = id;
+        setActive(activeId);
+      }
+    }
+
+    function onScrollOrResize() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        sortSectionsByDocumentOrder();
+        updateSpy();
+      });
+    }
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    updateSpy();
+  }
+
+  function setupPostToc(aside) {
+    var menu = aside.querySelector(".toc__menu");
+    if (!menu || !menu.querySelector("li")) {
+      aside.hidden = true;
+      var layoutEmpty = aside.closest(".post-reading-layout");
+      if (layoutEmpty) {
+        layoutEmpty.classList.add("post-reading-layout--no-toc");
+      }
+      return;
+    }
+
+    var layout = aside.closest(".post-reading-layout");
+    if (!layout) return;
+    if (layout.dataset.tocInit === "1") return;
+    layout.dataset.tocInit = "1";
+
+    var main = layout.querySelector(".post-reading-main");
+    if (!main) return;
+
+    var titleEl = aside.querySelector(".post-toc__title");
+    var label = titleEl ? titleEl.textContent.trim() : "On this page";
+
+    if (!main.querySelector(".post-toc-mobile")) {
+      var mobile = document.createElement("details");
+      mobile.className = "post-toc-mobile";
+      var summary = document.createElement("summary");
+      summary.textContent = label;
+      mobile.appendChild(summary);
+
+      var navMobile = document.createElement("nav");
+      navMobile.className = "toc";
+      navMobile.setAttribute("aria-label", label);
+      navMobile.appendChild(menu.cloneNode(true));
+      mobile.appendChild(navMobile);
+
+      navMobile.addEventListener("click", function (e) {
+        var link = e.target.closest("a[href]");
+        if (link && hashFromHref(link.getAttribute("href"))) {
+          mobile.removeAttribute("open");
+        }
+      });
+
+      main.insertBefore(mobile, main.firstChild);
+    }
+
+    var collapseBtn = layout.querySelector(".post-toc__collapse");
+    var expandBtn = layout.querySelector(".post-toc__expand");
+    var panel = layout.querySelector(".post-toc__panel");
+    var storageKey = "postTocCollapsed";
+    var desktop = window.matchMedia("(min-width: 1100px)");
+
+    function setCollapsed(collapsed) {
+      layout.classList.toggle("post-reading-layout--toc-collapsed", collapsed);
+      if (panel) {
+        panel.setAttribute("aria-hidden", collapsed ? "true" : "false");
+      }
+      if (collapseBtn) {
+        collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      }
+      if (expandBtn) {
+        expandBtn.tabIndex = collapsed ? 0 : -1;
+      }
+    }
+
+    if (collapseBtn && expandBtn) {
+      try {
+        if (desktop.matches && localStorage.getItem(storageKey) === "1") {
+          setCollapsed(true);
+        }
+      } catch (err) {}
+
+      collapseBtn.addEventListener("click", function () {
+        setCollapsed(true);
+        try {
+          localStorage.setItem(storageKey, "1");
+        } catch (err) {}
+      });
+
+      expandBtn.addEventListener("click", function () {
+        setCollapsed(false);
+        try {
+          localStorage.removeItem(storageKey);
+        } catch (err) {}
+      });
+
+      desktop.addEventListener("change", function () {
+        if (!desktop.matches) {
+          layout.classList.remove("post-reading-layout--toc-collapsed");
+        }
+      });
+    }
+
+    initPostTocScrollSpy(layout, main);
+  }
+
+  document.querySelectorAll(".post-toc").forEach(setupPostToc);
+
   var blocks = document.querySelectorAll(".page__content pre code");
   if (!blocks.length) return;
 
@@ -6,10 +202,22 @@
     addCopyButton(block);
   });
 
+  function isMermaidBlock(block) {
+    if (block.className && block.className.indexOf("language-mermaid") !== -1) {
+      return true;
+    }
+    var host = hostFor(block);
+    return !!(
+      host &&
+      host.className &&
+      host.className.indexOf("language-mermaid") !== -1
+    );
+  }
+
   var mermaidBlocks = [];
   var plainBlocks = [];
   blocks.forEach(function (block) {
-    if (block.className.indexOf("language-mermaid") !== -1) {
+    if (isMermaidBlock(block)) {
       mermaidBlocks.push(block);
       return;
     }

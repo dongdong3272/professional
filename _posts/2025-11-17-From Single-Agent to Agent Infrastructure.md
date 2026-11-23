@@ -14,6 +14,10 @@ tags:
   - system-design
   - interview
 
+topics:
+  - agent
+  - ai-infra
+
 header:
   teaser: /assets/images/post-covers/cover-single-agent.jpg
 ---

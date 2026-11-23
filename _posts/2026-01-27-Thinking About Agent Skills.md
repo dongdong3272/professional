@@ -6,6 +6,9 @@ date: 2026-01-27
 
 permalink: /posts/thinking-about-agent-skills
 
+topics:
+  - agent
+
 tags:
 
   - ai

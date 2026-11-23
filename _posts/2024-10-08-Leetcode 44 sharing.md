@@ -11,6 +11,10 @@ tags:
   - leetcode
   - job-seeking
 
+topics:
+  - leetcode
+  - algorithms
+
 header:
   teaser: /assets/images/post-covers/leetcode-logo.png
   cover: mark

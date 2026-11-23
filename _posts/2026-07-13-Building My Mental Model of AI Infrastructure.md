@@ -6,6 +6,9 @@ date: 2026-07-13
 
 permalink: /posts/building-my-ai-infrastructure-mental-model
 
+topics:
+  - ai-infra
+
 tags:
 
   - ai

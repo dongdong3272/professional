@@ -5,6 +5,10 @@ date: 2026-07-23
 
 permalink: /posts/building-my-rag-mental-model
 
+topics:
+  - agent
+  - rag
+
 tags:
   - ai
   - llm

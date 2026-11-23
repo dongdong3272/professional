@@ -61,19 +61,19 @@ $(document).ready(function() {
     durationMax: 500
   });
 
-  // Gumshoe scroll spy init
-  if($("nav.toc").length > 0) {
+  // Gumshoe scroll spy init (post pages use IntersectionObserver in post-reading.js)
+  if ($("nav.toc").length > 0 && $(".post-reading-layout").length === 0) {
     var spy = new Gumshoe("nav.toc a", {
       // Active classes
       navClass: "active", // applied to the nav list item
       contentClass: "active", // applied to the content
 
       // Nested navigation
-      nested: false, // if true, add classes to parents of active link
+      nested: true, // if true, add classes to parents of active link
       nestedClass: "active", // applied to the parent items
 
       // Offset & reflow
-      offset: 20, // how far from the top of the page to activate a content area
+      offset: 88, // align with sticky masthead + reading scroll-margin
       reflow: true, // if true, listen for reflows
 
       // Event support
@@ -81,13 +81,54 @@ $(document).ready(function() {
     });
   }
 
-  // add lightbox class to all image links
+  // add lightbox class to all image links (covers already use image-popup in markup)
   $(
     "a[href$='.jpg'],a[href$='.jpeg'],a[href$='.JPG'],a[href$='.png'],a[href$='.gif'],a[href$='.webp']"
-  ).has("> img").addClass("image-popup");
+  )
+    .has("> img")
+    .not(".image-popup")
+    .addClass("image-popup");
 
-  // Magnific-Popup options
-  $(".image-popup").magnificPopup({
+  // Post cover: fast lightbox, click anywhere to close, no fly-back zoom
+  $(".post-cover__open").on("mousedown", function (e) {
+    if (e.button === 0) {
+      e.preventDefault();
+    }
+  });
+
+  $(".post-cover__open").magnificPopup({
+    type: "image",
+    closeOnContentClick: true,
+    closeOnBgClick: true,
+    midClick: true,
+    gallery: { enabled: false },
+    removalDelay: 0,
+    mainClass: "mfp-post-cover",
+    zoom: { enabled: false },
+    image: {
+      titleSrc: function() {
+        return "";
+      },
+      markup:
+        '<div class="mfp-figure">' +
+        '<div class="mfp-close"></div>' +
+        "<figure>" +
+        '<div class="mfp-img"></div>' +
+        "</figure>" +
+        "</div>",
+    },
+    callbacks: {
+      close: function() {
+        var el = this.currItem && this.currItem.el && this.currItem.el[0];
+        if (el) {
+          el.blur();
+        }
+      },
+    },
+  });
+
+  // Magnific-Popup options (inline article images)
+  $(".image-popup").not(".post-cover__open").magnificPopup({
     // disableOn: function() {
     //   if( $(window).width() < 500 ) {
     //     return false;

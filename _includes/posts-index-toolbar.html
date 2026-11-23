@@ -1,0 +1,61 @@
+<script type="application/json" id="posts-topics-data">
+  {{ site.data.post-topics | jsonify }}
+</script>
+
+<div class="posts-index-toolbar posts-index-toolbar--compact">
+  <div class="posts-index-toolbar__basic">
+    <label class="posts-index-toolbar__search">
+      <span class="visually-hidden">Search posts</span>
+      <input
+        type="search"
+        id="posts-filter-search"
+        class="posts-index-toolbar__input posts-index-toolbar__input--search"
+        placeholder="Search by title or topic…"
+        autocomplete="off"
+      />
+    </label>
+    <button
+      type="button"
+      class="posts-index-toolbar__advanced-toggle"
+      id="posts-advanced-toggle"
+      aria-expanded="false"
+      aria-controls="posts-advanced-panel"
+    >
+      Advanced search
+    </button>
+  </div>
+
+  <div class="posts-index-toolbar__advanced" id="posts-advanced-panel" hidden>
+    <div class="posts-advanced-row">
+      <span class="posts-index-toolbar__label posts-index-toolbar__label--inline">Date range</span>
+      <div class="posts-index-toolbar__range">
+        <input type="date" id="posts-date-from" class="posts-index-toolbar__input posts-index-toolbar__input--date" aria-label="From date" />
+        <span class="posts-index-toolbar__range-sep" aria-hidden="true">–</span>
+        <input type="date" id="posts-date-to" class="posts-index-toolbar__input posts-index-toolbar__input--date" aria-label="To date" />
+      </div>
+      <span class="posts-index-toolbar__label posts-index-toolbar__label--inline">Sort</span>
+      <select id="posts-filter-sort" class="posts-index-toolbar__select posts-index-toolbar__select--sort" aria-label="Sort order">
+        <option value="new" selected>Newest first</option>
+        <option value="old">Oldest first</option>
+      </select>
+      <button type="button" class="posts-index-toolbar__clear" id="posts-advanced-clear">
+        Clear
+      </button>
+    </div>
+
+    <div class="posts-advanced-row posts-advanced-row--topics">
+      <span class="posts-index-toolbar__label posts-index-toolbar__label--inline">Topics</span>
+      <div class="posts-topic-picker__box" id="posts-topic-box">
+        <ul class="posts-topic-picker__selected" id="posts-topic-selected" aria-label="Selected topics"></ul>
+        <select id="posts-topic-pick" class="posts-topic-picker__select" aria-label="Add a topic filter">
+          <option value="">Add topic…</option>
+          {% for topic in site.data.post-topics %}
+            <option value="{{ topic.id }}">{{ topic.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <p class="posts-index-toolbar__count" id="posts-filter-count" aria-live="polite" hidden></p>
+  </div>
+</div>

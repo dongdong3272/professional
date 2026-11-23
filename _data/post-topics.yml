@@ -1,0 +1,15 @@
+# Display labels for post front matter `topics:` (1–3 slugs per post).
+- id: cloud
+  label: Cloud
+- id: agent
+  label: Agent
+- id: ai-infra
+  label: AI Infra
+- id: rag
+  label: RAG
+- id: leetcode
+  label: LeetCode
+- id: algorithms
+  label: Algorithms
+- id: autonomous-driving
+  label: Autonomous Driving

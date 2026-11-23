@@ -13,7 +13,30 @@
   {% assign card_excerpt = card_excerpt | truncate: 160 %}
 {% endif %}
 
-<article class="post-card">
+{% if post.topics %}
+  {% assign card_topics = post.topics | join: "," %}
+{% else %}
+  {% assign card_topics = "" %}
+{% endif %}
+{% assign card_search_blob = card_title | append: " " | append: card_topics %}
+{% if post.topics %}
+  {% for topic_id in post.topics %}
+    {% assign topic_row = site.data.post-topics | where: "id", topic_id | first %}
+    {% if topic_row %}
+      {% assign card_search_blob = card_search_blob | append: " " | append: topic_row.label %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+<article
+  class="post-card"
+  data-title="{{ card_title | downcase | strip | escape }}"
+  data-search="{{ card_search_blob | downcase | strip | escape }}"
+  data-date="{{ post.date | date: '%Y-%m-%d' }}"
+  data-year="{{ post.date | date: '%Y' }}"
+  data-month="{{ post.date | date: '%Y-%m' }}"
+  data-topics="{{ card_topics | escape }}"
+>
   <a class="post-card__link" href="{{ post.url | relative_url }}">
     {% if card_teaser %}
       <div class="post-card__media{% if post.header.cover == 'mark' %} post-card__media--mark{% endif %}">
@@ -25,6 +48,16 @@
     {% endif %}
     <div class="post-card__body">
       <h2 class="post-card__title">{{ card_title }}</h2>
+      {% if post.topics.size > 0 %}
+        <ul class="post-card__topics" aria-label="Topics">
+          {% for topic_id in post.topics limit: 3 %}
+            {% assign topic_row = site.data.post-topics | where: "id", topic_id | first %}
+            <li class="post-card__topic post-card__topic--{{ topic_id }}">
+              {{ topic_row.label | default: topic_id }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       {% if post.date %}
         <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
       {% endif %}

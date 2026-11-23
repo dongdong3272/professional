@@ -12,6 +12,9 @@ tags:
   - tech-talk
   - llm
 
+topics:
+  - agent
+
 classes:
 
   - wide

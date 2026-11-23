@@ -33,17 +33,64 @@ layout: default
         </header>
       {% endunless %}
 
+      {% if page.id and page.header.teaser %}
+        {% unless page.header.overlay_color or page.header.overlay_image or page.header.image %}
+        <figure class="post-cover{% if page.header.cover == 'mark' %} post-cover--mark{% endif %}">
+          <a
+            href="{{ page.header.teaser | relative_url }}"
+            class="post-cover__open"
+            aria-label="View cover image at full size"
+          >
+            <img
+              class="post-cover__img"
+              src="{{ page.header.teaser | relative_url }}"
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
+          </a>
+        </figure>
+        {% endunless %}
+      {% endif %}
+
       <section class="page__content e-content" itemprop="text">
-        {% if page.toc %}
-          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
-            <nav class="toc">
-              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</h4></header>
-              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
-            </nav>
-          </aside>
+        {% if page.id and page.toc %}
+          <div class="post-reading-layout">
+            <aside class="post-toc{% if page.toc_sticky %} sticky{% endif %}" aria-label="{{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: 'On this page' }}">
+              <button type="button" class="post-toc__expand" title="Show outline" aria-label="Show outline" tabindex="-1">
+                <span aria-hidden="true">›</span>
+              </button>
+              <div class="post-toc__panel">
+                <header class="post-toc__head">
+                  <h4 class="nav__title post-toc__title">
+                    {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}
+                  </h4>
+                  <button type="button" class="post-toc__collapse" aria-expanded="true" title="Hide outline" aria-label="Hide outline">
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                </header>
+                <nav class="toc">
+                  {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+                </nav>
+              </div>
+            </aside>
+            <div class="post-reading-main">
+              {{ content }}
+              {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+            </div>
+          </div>
+        {% else %}
+          {% if page.toc %}
+            <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
+              <nav class="toc">
+                <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</h4></header>
+                {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+              </nav>
+            </aside>
+          {% endif %}
+          {{ content }}
+          {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
         {% endif %}
-        {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
       <footer class="page__meta">

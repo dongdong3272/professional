@@ -13,6 +13,9 @@ tags:
   - backend
   - interview
 
+topics:
+  - algorithms
+
 header:
   teaser: /assets/images/post-covers/cover-system-design.jpg
 ---

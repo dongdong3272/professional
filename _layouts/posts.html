@@ -4,25 +4,61 @@ layout: archive
 
 {{ content }}
 
-<ul class="taxonomy__index posts-year-index">
-  {% assign postsInYear = site.posts | where_exp: "item", "item.hidden != true" | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-  {% for year in postsInYear %}
-    <li>
-      <a href="#{{ year.name }}">
-        <strong>{{ year.name }}</strong> <span class="taxonomy__count">{{ year.items | size }}</span>
-      </a>
-    </li>
-  {% endfor %}
-</ul>
+{% assign visible_posts = site.posts | where_exp: "item", "item.hidden != true" %}
+{% assign postsByYear = visible_posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
 
-{% assign postsByYear = site.posts | where_exp: "item", "item.hidden != true" | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-{% for year in postsByYear %}
-  <section id="{{ year.name }}" class="taxonomy__section posts-year-section">
-    <h2 class="posts-year-heading">{{ year.name }}</h2>
-    <div class="post-card-list post-card-list--grid">
-      {% for post in year.items %}
-        {% include post-card.html %}
+<div id="posts-index">
+  <nav class="posts-jump-nav" aria-label="Jump to year or month">
+    <ul class="posts-jump-nav__list">
+      {% for year in postsByYear %}
+        <li class="posts-jump-nav__year">
+          <a class="posts-jump-nav__year-link" href="#y-{{ year.name }}">{{ year.name }}</a>
+          {% assign postsInMonth = year.items | group_by_exp: 'post', 'post.date | date: "%Y-%m"' %}
+          {% if postsInMonth.size > 0 %}
+            <ul class="posts-jump-nav__months">
+              {% assign months_sorted = postsInMonth | sort: "name" | reverse %}
+              {% for month_group in months_sorted %}
+                {% assign month_short = month_group.items.first.date | date: "%b" %}
+                <li>
+                  <a href="#m-{{ month_group.name }}">{{ month_short }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
       {% endfor %}
-    </div>
-  </section>
-{% endfor %}
+    </ul>
+  </nav>
+
+  {% include posts-index-toolbar.html %}
+
+  {% for year in postsByYear %}
+    <section id="y-{{ year.name }}" class="taxonomy__section posts-year-section" data-year="{{ year.name }}">
+      <h2 class="posts-year-heading">{{ year.name }}</h2>
+
+      {% assign postsInMonth = year.items | group_by_exp: 'post', 'post.date | date: "%Y-%m"' %}
+      {% assign months_sorted = postsInMonth | sort: "name" | reverse %}
+      {% for month_group in months_sorted %}
+        {% assign month_label = month_group.items.first.date | date: "%B %Y" %}
+        <h3
+          id="m-{{ month_group.name }}"
+          class="posts-month-heading"
+          data-year="{{ year.name }}"
+          data-month="{{ month_group.name }}"
+        >
+          {{ month_label }}
+        </h3>
+        <div
+          class="post-card-list post-card-list--grid post-card-list--grid-3"
+          data-year="{{ year.name }}"
+          data-month="{{ month_group.name }}"
+        >
+          {% assign month_posts = month_group.items | sort: "date" | reverse %}
+          {% for post in month_posts %}
+            {% include post-card.html %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>

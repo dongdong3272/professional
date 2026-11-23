@@ -5,6 +5,10 @@ date: 2026-07-23
 
 permalink: /posts/modern-rag-pipeline
 
+topics:
+  - agent
+  - rag
+
 tags:
   - ai
   - rag

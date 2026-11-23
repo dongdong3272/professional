@@ -5,6 +5,9 @@ date: 2026-07-23
 
 permalink: /posts/building-my-agent-system-mental-model
 
+topics:
+  - agent
+
 tags:
   - ai
   - llm
