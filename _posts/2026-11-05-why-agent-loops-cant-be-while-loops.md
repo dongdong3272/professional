@@ -7,7 +7,7 @@ permalink: /posts/why-agent-loops-cant-be-while-loops
 
 topics:
   - agent
-  - ai-infra
+  - system-design
 
 tags:
   - human-in-the-loop

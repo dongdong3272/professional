@@ -7,6 +7,7 @@ permalink: /posts/building-my-agent-system-mental-model
 
 topics:
   - agent
+  - rag
 
 tags:
   - ai

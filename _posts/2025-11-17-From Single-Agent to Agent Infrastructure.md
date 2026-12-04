@@ -8,15 +8,16 @@ permalink: /posts/from-single-agent-to-agent-infrastructure
 
 tags:
 
-  - ai-agent
-  - ai-infrastructure
+  - agent
+  - ai-infra
   - distributed-systems
   - system-design
   - interview
 
 topics:
   - agent
-  - ai-infra
+  - system-design
+  - career
 
 header:
   teaser: /assets/images/post-covers/cover-single-agent.jpg

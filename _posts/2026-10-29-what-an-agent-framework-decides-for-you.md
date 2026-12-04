@@ -7,7 +7,6 @@ permalink: /posts/what-an-agent-framework-decides-for-you
 
 topics:
   - agent
-  - ai-infra
 
 tags:
   - langchain

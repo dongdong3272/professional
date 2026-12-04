@@ -12,7 +12,7 @@ topics:
 tags:
 
   - ai
-  - ai-infrastructure
+  - ai-infra
   - llm
   - distributed-systems
   - career

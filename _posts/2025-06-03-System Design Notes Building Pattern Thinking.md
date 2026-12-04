@@ -14,7 +14,7 @@ tags:
   - interview
 
 topics:
-  - algorithms
+  - system-design
 
 header:
   teaser: /assets/images/post-covers/cover-system-design.jpg

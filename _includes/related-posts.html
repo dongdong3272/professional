@@ -1,0 +1,56 @@
+{% comment %}
+  Related posts for the current page, ranked offline by `python -m recommender build`
+  into _data/related.json. Posts missing from that file (not rebuilt yet) fall back to
+  posts sharing the primary topic, then to the newest posts.
+{% endcomment %}
+{% assign related_limit = include.limit | default: 3 %}
+{% assign related_entries = site.data.related[page.path] %}
+{% assign related_seen = "|" | append: page.id | append: "|" %}
+{% assign related_count = 0 %}
+{% capture related_cards %}
+  {% for entry in related_entries %}
+    {% if related_count >= related_limit %}{% break %}{% endif %}
+    {% assign post = site.posts | where: "path", entry.path | first %}
+    {% if post %}
+      {% assign related_marker = "|" | append: post.id | append: "|" %}
+      {% unless related_seen contains related_marker %}
+        {% include post-card.html %}
+        {% assign related_seen = related_seen | append: post.id | append: "|" %}
+        {% assign related_count = related_count | plus: 1 %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign primary_topic = page.topics | first %}
+  {% if related_count < related_limit and primary_topic %}
+    {% for post in site.posts %}
+      {% if related_count >= related_limit %}{% break %}{% endif %}
+      {% unless post.topics contains primary_topic %}{% continue %}{% endunless %}
+      {% assign related_marker = "|" | append: post.id | append: "|" %}
+      {% if related_seen contains related_marker %}{% continue %}{% endif %}
+      {% include post-card.html %}
+      {% assign related_seen = related_seen | append: post.id | append: "|" %}
+      {% assign related_count = related_count | plus: 1 %}
+    {% endfor %}
+  {% endif %}
+
+  {% if related_count < related_limit %}
+    {% for post in site.posts %}
+      {% if related_count >= related_limit %}{% break %}{% endif %}
+      {% assign related_marker = "|" | append: post.id | append: "|" %}
+      {% if related_seen contains related_marker %}{% continue %}{% endif %}
+      {% include post-card.html %}
+      {% assign related_seen = related_seen | append: post.id | append: "|" %}
+      {% assign related_count = related_count | plus: 1 %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+
+{% if related_count > 0 %}
+  <div class="page__related">
+    <h2 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h2>
+    <div class="post-card-list post-card-list--grid-3 related-cards">
+      {{ related_cards }}
+    </div>
+  </div>
+{% endif %}

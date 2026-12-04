@@ -8,7 +8,7 @@ permalink: /posts/modern-agent-implementation-slides
 
 tags:
 
-  - ai-agent
+  - agent
   - tech-talk
   - llm
 

@@ -44,6 +44,37 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Set last-updated date from git
         run: bash scripts/set_last_updated.sh
+
+      # Related posts: _data/related.json is cached under a hash of every post and the
+      # recommender code/config, so the Python steps only run when one of those changes.
+      - name: Restore related posts
+        id: related-cache
+        uses: actions/cache@v4
+        with:
+          path: _data/related.json
+          key: related-posts-${{ hashFiles('_posts/**', 'recommender/**') }}
+      - name: Setup Python
+        if: steps.related-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: recommender/requirements.txt
+      - name: Restore embedding and model cache
+        if: steps.related-cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            recommender/cache
+            ~/.cache/huggingface
+          key: recommender-embeddings-${{ hashFiles('_posts/**', 'recommender/config.yml') }}
+          restore-keys: recommender-embeddings-
+      - name: Build related posts
+        if: steps.related-cache.outputs.cache-hit != 'true'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r recommender/requirements.txt
+          python -m recommender build
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

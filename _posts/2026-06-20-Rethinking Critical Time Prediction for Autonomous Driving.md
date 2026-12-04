@@ -8,6 +8,7 @@ permalink: /posts/from-xgboost-to-video-understanding
 
 topics:
   - autonomous-driving
+  - machine-learning
 
 tags:
 

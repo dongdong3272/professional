@@ -7,8 +7,8 @@ date: 2025-03-10
 permalink: /posts/graph-thinking-mental-map
 
 topics:
-  - leetcode
   - algorithms
+  - leetcode
 
 tags:
 

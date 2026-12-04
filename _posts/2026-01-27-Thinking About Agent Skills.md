@@ -13,7 +13,7 @@ tags:
 
   - ai
   - llm
-  - ai-agent
+  - agent
   - research
 
 header:

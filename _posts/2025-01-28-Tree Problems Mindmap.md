@@ -15,8 +15,8 @@ tags:
   - interview
 
 topics:
-  - leetcode
   - algorithms
+  - leetcode
 
 header:
   teaser: /assets/images/post-covers/cover-tree-return.jpg

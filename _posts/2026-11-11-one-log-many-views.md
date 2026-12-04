@@ -7,7 +7,7 @@ permalink: /posts/one-log-many-views
 
 topics:
   - agent
-  - ai-infra
+  - system-design
 
 tags:
   - event-sourcing

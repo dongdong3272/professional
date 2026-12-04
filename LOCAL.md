@@ -96,7 +96,27 @@ Same URL: [http://127.0.0.1:4000/professional/](http://127.0.0.1:4000/profession
 
 ---
 
-## 3. Publish
+## 3. Related-post recommendations (automatic)
+
+The "You May Also Enjoy" cards under each post come from `_data/related.json`, produced by the Python recommender in `recommender/`. It scores every pair of posts by shared `topics`, shared `tags`, and semantic similarity from a local embedding model (`BAAI/bge-small-en-v1.5`). Posts that share a topic always rank first.
+
+**Nothing to do when you publish.** The deploy workflow runs the recommender before `jekyll build`. The result is cached under a hash of `_posts/**` and `recommender/**`, so a push that doesn't touch posts or the recommender skips the Python steps entirely. Embeddings are also cached per post (by content hash), so a new post only embeds that one post. `_data/related.json` and `recommender/cache/` are git-ignored.
+
+Locally, `jekyll serve` without the JSON falls back to posts sharing the first topic, then the newest posts. To preview the real ranking or tune it:
+
+```bash
+pip install -r recommender/requirements.txt     # once
+python -m recommender build                     # writes _data/related.json
+python -m recommender explain "Leetcode 1049"   # per-signal breakdown for one post
+```
+
+Tune weights, related-topic groups, tag aliases, and per-post `pin` / `exclude` in `recommender/config.yml`.
+
+On Windows, if `import regex` fails with "An Application Control policy has blocked this file", Smart App Control is rejecting a brand-new wheel. Install the previous release, e.g. `pip install "regex<2026.12"`.
+
+---
+
+## 4. Publish
 
 Publishing is automatic via `[.github/workflows/jekyll.yml](.github/workflows/jekyll.yml)`:
 
@@ -177,6 +197,7 @@ Edit files via `\\wsl$\Ubuntu\home\<your-user>\professional` in Cursor, or open 
 | Install deps (once)          | `bundle config set --local path 'vendor/bundle'` then `bundle install`     |
 | Local preview (on `/mnt/d/`) | `bundle exec jekyll serve --force_polling --livereload`                    |
 | Open locally                 | [http://127.0.0.1:4000/professional/](http://127.0.0.1:4000/professional/) |
+| Preview related posts        | `python -m recommender build` (optional; CI does this on push)             |
 | Publish                      | `git push origin main`                                                     |
 
 

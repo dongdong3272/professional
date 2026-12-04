@@ -1718,6 +1718,30 @@
     }
   }
 
+  /* Related posts under an article: same cards, quieter covers */
+  .related-cards .post-card__media img {
+    filter: blur(1.5px) saturate(0.8) brightness(0.97);
+    transition: transform 0.4s ease, filter 0.3s ease;
+  }
+
+  .related-cards .post-card__media--mark img {
+    filter: blur(0.8px) saturate(0.8);
+  }
+
+  .related-cards .post-card:hover .post-card__media img,
+  .related-cards .post-card:focus-within .post-card__media img {
+    filter: none;
+  }
+
+  .related-cards .post-card__overlay,
+  .related-cards .post-card__excerpt {
+    display: none !important;
+  }
+
+  .related-cards .post-card__title {
+    font-size: 0.875rem !important;
+  }
+
   /* Article reading column */
   body.layout--single:not(.slide-deck-page) .page__content p,
   body.layout--single:not(.slide-deck-page) .page__content li {

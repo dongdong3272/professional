@@ -1,0 +1,53 @@
+# Related-posts recommender settings. Rebuild with: python -m recommender build
+
+# Local sentence-transformers model; changing it invalidates the embedding cache.
+model: BAAI/bge-small-en-v1.5
+words_per_chunk: 300
+
+# How many related posts to emit per post (the page renders 3).
+top_k: 6
+
+# Final score = weighted average of scorer outputs (each in [0, 1]).
+# Keys must match scorer names in recommender/scorers.py; 0 disables a scorer.
+weights:
+  semantic: 0.45
+  topic: 0.35
+  tag: 0.15
+  recency: 0.05
+
+# Candidates sharing at least one exact topic always outrank those that don't.
+tier_by_shared_topic: true
+
+# Topics in the same group earn partial topic credit for each other.
+related_topic_credit: 0.5
+related_topics:
+  - [leetcode, algorithms]
+  - [agent, rag]
+  - [agent, system-design]
+  - [ai-infra, cloud]
+  - [machine-learning, autonomous-driving]
+
+# Tags are lowercased, then mapped through these aliases before matching.
+tag_aliases:
+  ai-agent: agent
+  ai-infrastructure: ai-infra
+  coding-interview: interview
+  interviewing: interview
+  docker: containers
+
+# Cosine similarities below this percentile of all pairs map to 0.
+semantic_floor_percentile: 10
+
+recency_half_life_days: 365
+
+# Penalize near-duplicate picks (off by default).
+mmr:
+  enabled: false
+  lambda: 0.75
+
+# Per-post manual overrides. Keys and values are post paths or a unique filename fragment.
+# overrides:
+#   "2026-12-03-Leetcode 1049 sharing.md":
+#     pin: ["2024-10-02-Leetcode 1851 sharing.md"]
+#     exclude: ["2026-12-03-three-signals-that-survive-ai.md"]
+overrides: {}

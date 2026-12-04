@@ -18,6 +18,13 @@ npm-debug.log*
 package-lock.json
 codekit-config.json
 
+# Python
+__pycache__/
+
+# Related posts are generated in CI (see .github/workflows/jekyll.yml)
+_data/related.json
+recommender/cache/
+
 # macOS
 .DS_Store
 

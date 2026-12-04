@@ -12,12 +12,12 @@ tags:
   - machine-learning
   - decision-tree
   - xgboost
-  - ai-agent
+  - agent
   - system-design
 
 topics:
   - autonomous-driving
-  - agent
+  - machine-learning
 
 header:
   teaser: /assets/images/post-covers/cover-feature-store.jpg

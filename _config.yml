@@ -161,6 +161,7 @@ exclude:
   - tmp
   - /docs # ignore Minimal Mistakes /docs
   - /test # ignore Minimal Mistakes /test
+  - recommender # offline related-posts generator; output lives in _data/related.json
 keep_files:
   - .git
   - .svn

@@ -6,7 +6,7 @@ date: 2026-12-03
 permalink: /posts/three-signals-that-survive-ai
 
 topics:
-  - leetcode
+  - career
 
 tags:
   - interviewing
