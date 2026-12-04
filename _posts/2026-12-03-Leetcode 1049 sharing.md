@@ -84,45 +84,25 @@ Once you have that, the rest is a textbook **0/1 knapsack**:
 - **Capacity** (hidden in the story): `target = total / 2`
 - **Items**: stone weights, take or leave
 - **Goal**: maximize sum in the bag without exceeding capacity
+
 ---
 
 ## Solution 1: Recursion
 
-For each stone, either skip it or take it if it still fits under the remaining target.
+`dfs(i, total)` decides, for each stone from index `i` on, whether to put it in pile `S1` (`total` is the current weight of `S1`). Once `S1` reaches half of the sum, or there are no stones left, the difference between the two piles is fixed, so we return it.
 
-```java
-class Solution {
+```python
+class Solution:
+    def lastStoneWeightII(self, stones: List[int]) -> int:
+        stoneSum = sum(stones)
+        target = (stoneSum + 1) // 2
 
-    private int help(int i, int target, int[] stones) {
+        def dfs(i, total):
+            if total >= target or i == len(stones):
+                return abs(total - (stoneSum - total))
+            return min(dfs(i + 1, total), dfs(i + 1, total + stones[i]))
 
-        if (i == 0) {
-            if (stones[0] <= target)
-                return stones[0];
-            return 0;
-        }
-
-        int notTake = help(i - 1, target, stones);
-
-        int take = 0;
-        if (stones[i] <= target) {
-            take = stones[i] + help(i - 1, target - stones[i], stones);
-        }
-
-        return Math.max(take, notTake);
-    }
-
-    public int lastStoneWeightII(int[] stones) {
-
-        int total = 0;
-        for (int stone : stones) {
-            total += stone;
-        }
-
-        int target = total / 2;
-        int s1 = help(stones.length - 1, target, stones);
-        return total - 2 * s1;
-    }
-}
+        return dfs(0, 0)
 ```
 
 - **Time:** `O(2^N)`
@@ -132,105 +112,55 @@ class Solution {
 
 ## Solution 2: Memoization
 
-State `(i, target)`: best sum `≤ target` using stones `0..i`.
+The same `(i, total)` states are computed many times, so we cache them.
 
-```java
-import java.util.Arrays;
+```python
+class Solution:
+    def lastStoneWeightII(self, stones: List[int]) -> int:
+        stoneSum = sum(stones)
+        target = (stoneSum + 1) // 2
+        dp = {}
 
-class Solution {
+        def dfs(i, total):
+            if total >= target or i == len(stones):
+                return abs(total - (stoneSum - total))
+            if (i, total) in dp:
+                return dp[(i, total)]
 
-    private int help(int i, int target, int[] stones, int[][] dp) {
+            dp[(i, total)] = min(dfs(i + 1, total), dfs(i + 1, total + stones[i]))
+            return dp[(i, total)]
 
-        if (i == 0) {
-            if (stones[0] <= target)
-                return stones[0];
-            return 0;
-        }
-
-        if (dp[i][target] != -1)
-            return dp[i][target];
-
-        int notTake = help(i - 1, target, stones, dp);
-
-        int take = 0;
-        if (stones[i] <= target) {
-            take = stones[i] + help(i - 1, target - stones[i], stones, dp);
-        }
-
-        return dp[i][target] = Math.max(take, notTake);
-    }
-
-    public int lastStoneWeightII(int[] stones) {
-
-        int n = stones.length;
-        int total = 0;
-        for (int stone : stones) {
-            total += stone;
-        }
-
-        int target = total / 2;
-        int[][] dp = new int[n][target + 1];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
-        }
-
-        int s1 = help(n - 1, target, stones, dp);
-        return total - 2 * s1;
-    }
-}
+        return dfs(0, 0)
 ```
 
 Let `target = total / 2`.
 
 - **Time:** `O(N × target)`
-- **Space:** `O(N × target)` table plus `O(N)` stack
+- **Space:** `O(N × target)` cache plus `O(N)` stack
 
 ---
 
 ## Solution 3: Tabulation
 
-Same state, bottom-up:
+This is the knapsack form directly. `dp[i][t]` = the maximum subset sum `≤ t` using the first `i` stones.
 
-`dp[i][sum]` = maximum subset sum `≤ sum` using stones `0..i`.
+```python
+class Solution:
+    def lastStoneWeightII(self, stones: List[int]) -> int:
+        stoneSum = sum(stones)
+        target = stoneSum // 2
+        n = len(stones)
 
-```java
-class Solution {
+        dp = [[0] * (target + 1) for _ in range(n + 1)]
 
-    public int lastStoneWeightII(int[] stones) {
+        for i in range(1, n + 1):
+            for t in range(target + 1):
+                if t >= stones[i - 1]:
+                    dp[i][t] = max(dp[i - 1][t], dp[i - 1][t - stones[i - 1]] + stones[i - 1])
+                else:
+                    dp[i][t] = dp[i - 1][t]
 
-        int n = stones.length;
-        int total = 0;
-        for (int stone : stones) {
-            total += stone;
-        }
-
-        int target = total / 2;
-        int[][] dp = new int[n][target + 1];
-
-        for (int sum = 0; sum <= target; sum++) {
-            if (stones[0] <= sum) {
-                dp[0][sum] = stones[0];
-            }
-        }
-
-        for (int i = 1; i < n; i++) {
-            for (int sum = 0; sum <= target; sum++) {
-
-                int notTake = dp[i - 1][sum];
-
-                int take = 0;
-                if (stones[i] <= sum) {
-                    take = stones[i] + dp[i - 1][sum - stones[i]];
-                }
-
-                dp[i][sum] = Math.max(take, notTake);
-            }
-        }
-
-        int s1 = dp[n - 1][target];
-        return total - 2 * s1;
-    }
-}
+        return stoneSum - 2 * dp[n][target]
 ```
 
 - **Time:** `O(N × target)`
